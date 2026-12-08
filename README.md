@@ -17,6 +17,8 @@ void main()
 }
 ```
 
+Needs a display, or `SDL_VIDEODRIVER=dummy` in a headless environment (otherwise `SDL_Init` fails with "No available video device"). The shipped example avoids this requirement, see below.
+
 ## Requirements
 
 Needs `libSDL3` built or installed separately; this package links against it but does not build it. On Linux, place `libSDL3.so` (and its usual symlinks) under `lib/linux-x64/` before building, or install SDL3's dev package system-wide and adjust `dub.json`'s library search path to match. On Windows, link against SDL3's official development libraries.
@@ -31,6 +33,6 @@ Vendors SDL3's public headers (`include/`) at SDL 3.5.0. License is SDL3's own z
 
 ## Example
 
-See `examples/version_check` for a minimal init/create-window/destroy/quit smoke test.
+See `examples/version_check` for a smoke test that needs no display: version query, memory, string and timer utilities, exercising the zero-wrapper import without the headless-environment caveat above.
 
 Part of [SAOC 2026](https://gist.github.com/niy-ati/9d2c587a818711f3fc2f59e962d50ebc), ImportC: Zero-Wrapper Integration for Real-World C Libraries.
